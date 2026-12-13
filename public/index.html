@@ -107,6 +107,9 @@ footer{text-align:center;color:var(--muted);font-size:.82rem;padding:26px 16px 4
   <div class="notice" id="notice"></div>
   <div class="grid" id="info"></div>
 
+  <h2 id="progTitle"></h2>
+  <div class="about" id="prog"></div>
+
   <h2 id="aboutTitle"></h2>
   <div class="about" id="about"></div>
 
@@ -128,45 +131,42 @@ footer{text-align:center;color:var(--muted);font-size:.82rem;padding:26px 16px 4
 
 <script>
 const L = {
- fr:{aboutT:"Le festival en un coup d’œil",about:[["Transmettre","Une rencontre entre maîtres artisans, apprentis et visiteurs autour du geste et du savoir-faire."],["Découvrir","Zellige, poterie, bois, cuir, tissage, broderie, cuivre : des métiers vivants du Maroc."],["Pratiquer","Des idées d’ateliers et de démonstrations, présentées comme concepts : le programme n’est pas annoncé."],["Tétouan","Une ville blanche au riche héritage andalou et artisanal, cadre imaginaire de ce festival."]],reset:"↺ Nouvelle conversation",dir:"ltr",name:"FR",
+ fr:{progT:"Programme des quatre jours",prog:[["Jeudi 15 · Ouverture","Cérémonie d’ouverture, zellige et céramique."],["Vendredi 16","Broderie de Tétouan et tissage du Nord."],["Samedi 17","Bois sculpté et peint, fer forgé."],["Dimanche 18 · Famille","Ateliers enfants avec accompagnateur et clôture."]],aboutT:"Le festival en un coup d’œil",about:[["Transmettre","Une rencontre entre maîtres artisans, apprentis et visiteurs autour du geste et du savoir-faire."],["Découvrir","Zellige, poterie, bois, cuir, tissage, broderie, cuivre : des métiers vivants du Maroc."],["Pratiquer","Ateliers d’initiation, démonstrations en direct et journée en famille : quatre jours de programme."],["Tétouan","Une ville blanche au riche héritage andalou et artisanal, cadre imaginaire de ce festival."]],reset:"↺ Nouvelle conversation",dir:"ltr",name:"FR",
   intro:"Un festival imaginaire dédié aux savoir-faire artisanaux marocains, où chaque geste se transmet de main en main. Posez vos questions à notre guide virtuel.",
-  notice:"ℹ️ Projet éducatif et fictif : ce festival n’est pas un événement réel. Les informations pratiques n’ont pas encore été annoncées.",
-  info:[["Dates","Non annoncées"],["Billetterie","Prix non annoncés"],["Horaires","Non annoncés"],["Inscription","Non annoncée"]],
-  infoSub:"Pas encore disponible",
+  notice:"📅 Première édition à Tétouan · du jeudi 15 au dimanche 18 avril 2027 · entrée dès 30 DH.",
+  info:[["Dates","15 – 18 avril 2027","Jeudi à dimanche · 1re édition"],["Lieu","Médina de Tétouan","Espace des Métiers"],["Horaires","10h00 – 20h00","Tous les jours du festival"],["Billetterie","Adulte 30 DH","Étudiant 15 DH · moins de 12 ans gratuit"],["Ateliers","50 à 120 DH","Selon l’atelier · places limitées"],["Inscription","Au point d’accueil","Ateliers : premier arrivé, premier servi"]],
   craftsT:"Artisanats à découvrir",chatT:"Discutez avec le guide",bot:"Dar Sanaa · Guide du festival",
-  welcome:"Bienvenue au festival DE MAIN EN MAIN – من يد ليد, à Tétouan ! 🌿\nJe suis Dar Sanaa, votre guide virtuel. Je vous parle en français, en arabe ou en darija. Posez-moi vos questions sur le festival, les artisanats, les ateliers ou la préparation de votre visite.\nPrécision : les dates, tarifs, horaires et modalités d’inscription ne sont pas encore annoncés.",
+  welcome:"Bienvenue au festival DE MAIN EN MAIN – من يد ليد, à Tétouan ! 🌿\nJe suis Dar Sanaa, votre guide virtuel. Je vous parle en français, en arabe ou en darija. Posez-moi vos questions sur les dates, le programme, les ateliers, les tarifs ou les artisanats à découvrir.",
   ph:"Écrivez votre question…",send:"Envoyer",think:"Le guide écrit…",
   chips:["Qu’est-ce que le festival DE MAIN EN MAIN ?","Quels artisanats seront à l’honneur ?","Comment fonctionne le zellige ?","Quand a lieu le festival ?","Quels ateliers pour les enfants ?","Quel est le prix du billet ?"],
   craftList:["Zellige","Poterie","Bois sculpté","Cuir & babouches","Tissage","Broderie","Cuivre & laiton","Tadelakt"],
   craftQ:c=>"Parle-moi de cet artisanat marocain : "+c,
   off:"Désolé, le guide est momentanément indisponible. Réessayez dans un instant.",quota:"Le guide reçoit beaucoup de questions. Patientez une minute puis réessayez.",
-  foot:"Projet éducatif fictif · Aucune date, aucun prix ni aucune inscription n’a été annoncé."},
- ar:{aboutT:"المهرجان في لمحة",about:[["التوارث","لقاء بين المعلمين الحرفيين والمتدربين والزوار حول الحركة والمهارة."],["الاكتشاف","الزليج، الفخار، الخشب، الجلد، النسيج، التطريز، النحاس: حِرف حية من المغرب."],["الممارسة","أفكار لورشات وعروض مباشرة كتصورات فقط، فالبرنامج لم يُعلن بعد."],["تطوان","مدينة بيضاء ذات إرث أندلسي وحِرفي غني، وهي الإطار الخيالي لهذا المهرجان."]],reset:"↺ محادثة جديدة",dir:"rtl",name:"AR",
+  foot:"Festival imaginaire · dates, lieux et tarifs fictifs."},
+ ar:{progT:"برنامج الأيام الأربعة",prog:[["الخميس 15 · الافتتاح","حفل الافتتاح، الزليج والخزف."],["الجمعة 16","التطريز التطواني ونسيج الشمال."],["السبت 17","الخشب المنقوش والملوّن، والحديد المشغول."],["الأحد 18 · العائلة","ورشات الأطفال بمرافقة راشد وحفل الختام."]],aboutT:"المهرجان في لمحة",about:[["التوارث","لقاء بين المعلمين الحرفيين والمتدربين والزوار حول الحركة والمهارة."],["الاكتشاف","الزليج، الفخار، الخشب، الجلد، النسيج، التطريز، النحاس: حِرف حية من المغرب."],["الممارسة","ورشات تعريفية وعروض مباشرة ويوم عائلي: أربعة أيام من البرنامج."],["تطوان","مدينة بيضاء ذات إرث أندلسي وحِرفي غني، وهي الإطار الخيالي لهذا المهرجان."]],reset:"↺ محادثة جديدة",dir:"rtl",name:"AR",
   intro:"مهرجان خيالي مخصص للحِرف التقليدية المغربية، حيث تنتقل المهارة من يد إلى يد. اطرحوا أسئلتكم على مرشدنا الافتراضي.",
-  notice:"ℹ️ مشروع تعليمي خيالي: هذا المهرجان ليس حدثًا حقيقيًا، والمعلومات العملية لم يتم الإعلان عنها بعد.",
-  info:[["التواريخ","لم يُعلن عنها"],["التذاكر","الأسعار لم تُعلن"],["المواعيد","لم تُعلن"],["التسجيل","لم يُعلن عنه"]],
-  infoSub:"غير متوفر بعد",
+  notice:"📅 الدورة الأولى بتطوان · من الخميس 15 إلى الأحد 18 أبريل 2027 · الدخول ابتداءً من 30 درهمًا.",
+  info:[["التواريخ","15 – 18 أبريل 2027","من الخميس إلى الأحد · الدورة الأولى"],["المكان","مدينة تطوان العتيقة","فضاء الحِرف"],["المواعيد","10:00 – 20:00","كل أيام المهرجان"],["التذاكر","البالغون 30 درهمًا","الطلبة 15 درهمًا · مجانًا دون 12 سنة"],["الورشات","من 50 إلى 120 درهمًا","حسب الورشة · أماكن محدودة"],["التسجيل","عند مكتب الاستقبال","للورشات: الأسبقية لمن حضر أولًا"]],
   craftsT:"حِرف للاكتشاف",chatT:"تحدّثوا مع المرشد",bot:"دار الصنعة · مرشد المهرجان",
-  welcome:"مرحبًا بكم في مهرجان «من يد ليد – DE MAIN EN MAIN» بتطوان! 🌿\nأنا «دار الصنعة»، مرشدكم الافتراضي. أتحدث بالعربية والفرنسية والدارجة المغربية. اسألوني عن المهرجان، الحِرف، الورشات أو تحضير زيارتكم.\nتنبيه: التواريخ والأسعار والمواعيد وطرق التسجيل لم يتم الإعلان عنها بعد.",
+  welcome:"مرحبًا بكم في مهرجان «من يد ليد – DE MAIN EN MAIN» بتطوان! 🌿\nأنا «دار الصنعة»، مرشدكم الافتراضي. أتحدث بالعربية والفرنسية والدارجة. اسألوني عن التواريخ والبرنامج والورشات والأسعار والحِرف.",
   ph:"اكتبوا سؤالكم هنا…",send:"إرسال",think:"المرشد يكتب…",
   chips:["ما هو مهرجان من يد ليد؟","ما هي الحِرف المشاركة؟","كيف يُصنع الزليج؟","متى يقام المهرجان؟","ما الورشات المخصصة للأطفال؟","كم ثمن التذكرة؟"],
   craftList:["الزليج","الفخار","الخشب المنقوش","الجلد والبلغة","النسيج","التطريز","النحاس","التادلاكت"],
   craftQ:c=>"حدثني عن هذه الحرفة المغربية: "+c,
   off:"عذرًا، المرشد غير متاح مؤقتًا. أعيدوا المحاولة بعد لحظات.",quota:"المرشد يتلقى أسئلة كثيرة. انتظروا دقيقة ثم أعيدوا المحاولة.",
-  foot:"مشروع تعليمي خيالي · لم يتم الإعلان عن أي تاريخ أو ثمن أو تسجيل."},
- dr:{aboutT:"المهرجان فشي نظرة",about:[["التوارث","لقا بين المعلمين، المتعلمين والزوار على الحرفة والصنعة."],["الاكتشاف","الزليج، الفخار، الخشب، الجلد، النسيج، الطرز، النحاس: صنايع عايشة فالمغرب."],["الممارسة","أفكار ديال ورشات وعروض، غير كتصور: البرنامج باقي ما تعلن."],["تطوان","مدينة بيضاء فيها تراث أندلسي وصنايعي غني، وهي الإطار الخيالي ديال هاد المهرجان."]],reset:"↺ محادثة جديدة",dir:"rtl",name:"دارجة",
+  foot:"مهرجان خيالي · التواريخ والأماكن والأسعار افتراضية."},
+ dr:{progT:"برنامج الأربع أيام",prog:[["الخميس 15 · الافتتاح","حفل الافتتاح، الزليج والخزف."],["الجمعة 16","الطرز التطواني ونسيج الشمال."],["السبت 17","الخشب المنقوش والملون، والحديد المطروق."],["الأحد 18 · العائلة","ورشات الدراري مع واحد كبير، وحفل الختام."]],aboutT:"المهرجان فشي نظرة",about:[["التوارث","لقا بين المعلمين، المتعلمين والزوار على الحرفة والصنعة."],["الاكتشاف","الزليج، الفخار، الخشب، الجلد، النسيج، الطرز، النحاس: صنايع عايشة فالمغرب."],["الممارسة","ورشات للتعلم، عروض مباشرة ونهار للعائلة: أربع أيام ديال البرنامج."],["تطوان","مدينة بيضاء فيها تراث أندلسي وصنايعي غني، وهي الإطار الخيالي ديال هاد المهرجان."]],reset:"↺ محادثة جديدة",dir:"rtl",name:"دارجة",
   intro:"مهرجان خيالي للصنايعية المغربية التقليدية، فين الحرفة كتمشي من يد ليد. سولو المرشد ديالنا اللي بغيتو.",
-  notice:"ℹ️ هادا مشروع تعليمي خيالي: المهرجان ماشي حقيقي، والمعلومات العملية باقي ما تعلنات.",
-  info:[["التواريخ","باقي ما تعلنو"],["التذاكر","الثمن باقي ما تعلن"],["الوقت","باقي ما تعلن"],["التسجيل","باقي ما تعلن"]],
-  infoSub:"باقي ما كاينش",
+  notice:"📅 الدورة الأولى فتطوان · من الخميس 15 حتى الأحد 18 أبريل 2027 · الدخول من 30 درهم.",
+  info:[["التواريخ","من 15 حتى 18 أبريل 2027","من الخميس للأحد · الدورة الأولى"],["المكان","مدينة تطوان العتيقة","فضاء الحِرف"],["الوقت","10:00 – 20:00","كل نهار فالمهرجان"],["التذاكر","الكبار 30 درهم","الطلبة 15 درهم · الصغار تحت 12 بلاش"],["الورشات","من 50 حتى 120 درهم","على حسب الورشة · البلايص محدودة"],["التسجيل","عند مكتب الاستقبال","للورشات: اللي جا اولا"]],
   craftsT:"صنايع ديال المغرب",chatT:"هضرو مع المرشد",bot:"دار الصنعة · مرشد المهرجان",
-  welcome:"مرحبا بيكم فمهرجان «من يد ليد – DE MAIN EN MAIN» فتطوان! 🌿\nأنا «دار الصنعة»، المرشد الافتراضي ديالكم. كنهضر بالدارجة، العربية والفرنسية. سولوني على المهرجان، الصنايع، الورشات ولا كيفاش تحضرو الزيارة.\nمعلومة مهمة: التواريخ، الأثمنة، الوقت والتسجيل باقي ما تعلنو.",
+  welcome:"مرحبا بيكم فمهرجان «من يد ليد – DE MAIN EN MAIN» فتطوان! 🌿\nأنا «دار الصنعة»، المرشد الافتراضي ديالكم. كنهضر بالدارجة، العربية والفرنسية. سولوني على التواريخ، البرنامج، الورشات، الأثمنة والصنايع.",
   ph:"كتبو السؤال ديالكم…",send:"صيفط",think:"المرشد كيكتب…",
   chips:["شنو هو مهرجان من يد ليد؟","أشنو من صنايع غادي تكون؟","كيفاش كيتصاوب الزليج؟","فوقاش غادي يكون المهرجان؟","واش كاين ورشات للدراري؟","شحال ثمن التيكي؟"],
   craftList:["الزليج","الفخار","الخشب","الجلد والبلغة","النسيج","الطرز","النحاس","التادلاكت"],
   craftQ:c=>"هضر معايا على هاد الصنعة المغربية: "+c,
   off:"سمحو لينا، المرشد ما خدامش دابا. عاودو من بعد شوية.",quota:"المرشد عندو بزاف ديال الأسئلة. صبرو شوية وعاودو.",
-  foot:"مشروع تعليمي خيالي · ما تعلن حتى تاريخ ولا ثمن ولا تسجيل."}
+  foot:"مهرجان خيالي · التواريخ والأماكن والأثمنة افتراضية."}
 };
 let lang="fr", history=[], busy=false;
 const $=id=>document.getElementById(id);
@@ -181,8 +181,8 @@ function render(){
   document.documentElement.lang=lang==="fr"?"fr":"ar";document.documentElement.dir=t.dir;
   document.querySelectorAll("[data-lang]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===lang));
   $("intro").textContent=t.intro;$("notice").textContent=t.notice;
-  $("info").innerHTML=t.info.map(i=>`<div class="card"><h3>${esc(i[0])}</h3><p>${esc(i[1])}<br><small>${esc(t.infoSub)}</small></p></div>`).join("");
-  $("aboutTitle").textContent=t.aboutT;$("about").innerHTML=t.about.map(i=>`<div class="card"><h3>${esc(i[0])}</h3><p>${esc(i[1])}</p></div>`).join("");$("craftsTitle").textContent=t.craftsT;$("chatTitle").textContent=t.chatT;$("botName").textContent=t.bot;
+  $("info").innerHTML=t.info.map(i=>`<div class="card"><h3>${esc(i[0])}</h3><p>${esc(i[1])}<br><small>${esc(i[2])}</small></p></div>`).join("");
+  $("progTitle").textContent=t.progT;$("prog").innerHTML=t.prog.map(i=>`<div class="card"><h3>${esc(i[0])}</h3><p>${esc(i[1])}</p></div>`).join("");$("aboutTitle").textContent=t.aboutT;$("about").innerHTML=t.about.map(i=>`<div class="card"><h3>${esc(i[0])}</h3><p>${esc(i[1])}</p></div>`).join("");$("craftsTitle").textContent=t.craftsT;$("chatTitle").textContent=t.chatT;$("botName").textContent=t.bot;
   $("crafts").innerHTML="";t.craftList.forEach(c=>{const b=document.createElement("button");b.textContent=c;b.onclick=()=>ask(t.craftQ(c));$("crafts").appendChild(b);});
   $("chips").innerHTML="";t.chips.forEach(c=>{const b=document.createElement("button");b.textContent=c;b.onclick=()=>ask(c);$("chips").appendChild(b);});
   $("reset").textContent=t.reset;$("input").placeholder=t.ph;$("send").textContent=t.send;$("foot").textContent=t.foot;
