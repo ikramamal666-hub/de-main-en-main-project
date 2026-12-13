@@ -1,0 +1,8 @@
+{
+  "name": "de-main-en-main-chatbot",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AI chatbot for the fictional crafts festival DE MAIN EN MAIN – من يد ليد (Tetouan). Educational project.",
+  "engines": { "node": ">=18" },
+  "scripts": { "dev": "vercel dev", "test": "node test/handler.test.js" }
+}
