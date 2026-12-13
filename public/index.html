@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>DE MAIN EN MAIN – من يد ليد · Assistant du festival</title>
+<meta name="description" content="Festival fictif des artisanats marocains à Tétouan – assistant IA en arabe, français et darija. Projet éducatif.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2710%27 fill=%27%231f4d3a%27/%3E%3Cpath d=%27M32 10l6 16 16 6-16 6-6 16-6-16-16-6 16-6z%27 fill=%27%23c8963e%27/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&family=Cairo:wght@400;600;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{
+  --bg:#f5ecdc; --surface:#fffaf0; --surface2:#efe2c9; --ink:#2b2118; --muted:#6e5c49;
+  --terra:#b5502d; --terra-d:#8f3b1e; --green:#1f4d3a; --green-d:#14352a; --gold:#c8963e; --line:#dcc9a6;
+  --user-bg:#1f4d3a; --user-ink:#fffaf0; --bot-bg:#fffaf0;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#17130e; --surface:#211b14; --surface2:#2c241a; --ink:#f3e8d4; --muted:#b9a68b;
+  --terra:#d9744c; --terra-d:#e58a64; --green:#2e6b52; --green-d:#7fb99f; --gold:#d9a94e; --line:#40362a;
+  --user-bg:#2e6b52; --user-ink:#fffaf0; --bot-bg:#211b14; color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --bg:#17130e; --surface:#211b14; --surface2:#2c241a; --ink:#f3e8d4; --muted:#b9a68b;
+  --terra:#d9744c; --terra-d:#e58a64; --green:#2e6b52; --green-d:#7fb99f; --gold:#d9a94e; --line:#40362a;
+  --user-bg:#2e6b52; --user-ink:#fffaf0; --bot-bg:#211b14; color-scheme:dark;}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,Cairo,system-ui,sans-serif;line-height:1.55;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23b5502d' stroke-opacity='.13' stroke-width='1.2'%3E%3Crect x='14' y='14' width='36' height='36'/%3E%3Crect x='14' y='14' width='36' height='36' transform='rotate(45 32 32)'/%3E%3Ccircle cx='32' cy='32' r='6'/%3E%3C/g%3E%3C/svg%3E")}
+[dir=rtl] body, body.rtl{font-family:Cairo,Inter,system-ui,sans-serif}
+.band{height:10px;background:repeating-linear-gradient(90deg,var(--terra) 0 24px,var(--gold) 24px 32px,var(--green) 32px 56px,var(--gold) 56px 64px)}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px clamp(14px,4vw,40px);
+  background:var(--surface);border-bottom:1px solid var(--line);position:sticky;top:env(safe-area-inset-top,0px);z-index:5}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.logo{width:44px;height:44px;flex:none}
+.brand b{font-family:"Cormorant Garamond",serif;font-size:1.25rem;letter-spacing:.06em;color:var(--green-d);display:block;line-height:1.1}
+.brand span{font-family:Cairo,sans-serif;color:var(--terra);font-size:.95rem;font-weight:600}
+.tools{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.tools button{border:1px solid var(--line);background:var(--surface2);color:var(--ink);padding:6px 11px;border-radius:999px;cursor:pointer;font:600 .85rem Cairo,Inter,sans-serif}
+.tools button[aria-pressed=true]{background:var(--green);color:#fffaf0;border-color:var(--green)}
+main{max-width:1060px;margin:0 auto;padding:clamp(16px,4vw,36px)}
+.hero{text-align:center;padding:18px 0 8px}
+.hero h1{font-family:"Cormorant Garamond",serif;font-size:clamp(2.2rem,7vw,4rem);margin:0;color:var(--green-d);letter-spacing:.08em;line-height:1.05}
+.hero .ar{font-family:Cairo,sans-serif;font-size:clamp(1.5rem,5vw,2.4rem);color:var(--terra);font-weight:700;margin:4px 0}
+.hero p{max-width:640px;margin:10px auto;color:var(--muted)}
+.loc{display:inline-block;background:var(--green);color:#fffaf0;border-radius:999px;padding:4px 14px;font-size:.85rem;margin-top:6px}
+.notice{margin:18px 0;padding:12px 16px;border:1px dashed var(--terra);border-radius:12px;background:var(--surface);font-size:.9rem;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:14px 0 26px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.card h3{margin:0 0 4px;font-size:.8rem;text-transform:uppercase;letter-spacing:.08em;color:var(--terra)}
+.card p{margin:0;font-weight:600}
+.card small{color:var(--muted);font-weight:400}
+h2{font-family:"Cormorant Garamond",Cairo,serif;color:var(--green-d);font-size:1.7rem;margin:6px 0 10px}
+.about{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:6px 0 28px}
+.about .card h3{font-size:1rem;text-transform:none;letter-spacing:0;color:var(--green-d)}
+.about .card p{font-weight:400;color:var(--muted);font-size:.92rem}
+.crafts{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.crafts button{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;padding:8px 14px;cursor:pointer;font:500 .9rem Cairo,Inter,sans-serif;border-inline-start:4px solid var(--terra)}
+.crafts button:hover{background:var(--surface2)}
+.chat{background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 10px 30px rgba(60,30,10,.12)}
+.chat-head{background:var(--green);color:#fffaf0;padding:12px 18px;display:flex;align-items:center;gap:10px}
+.chat-head .dot{width:10px;height:10px;border-radius:50%;background:#7be0a4}
+.chat-head b{font-family:"Cormorant Garamond",Cairo,serif;font-size:1.15rem}
+.reset{margin-inline-start:auto;border:1px solid rgba(255,250,240,.5);background:transparent;color:#fffaf0;border-radius:999px;padding:4px 12px;cursor:pointer;font:600 .8rem Cairo,Inter,sans-serif}
+.reset:hover{background:rgba(255,250,240,.15)}
+.msgs{height:min(58vh,520px);overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:12px;background:var(--bg)}
+.m{max-width:86%;padding:10px 14px;border-radius:16px;white-space:pre-wrap;word-wrap:break-word;overflow-wrap:anywhere}
+.m.bot{background:var(--bot-bg);border:1px solid var(--line);align-self:flex-start;border-end-start-radius:4px}
+.m.user{background:var(--user-bg);color:var(--user-ink);align-self:flex-end;border-end-end-radius:4px}
+.m.err{border-color:var(--terra);color:var(--terra-d)}
+[dir=rtl] .m.bot{align-self:flex-end}[dir=rtl] .m.user{align-self:flex-start}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding:10px 16px;border-top:1px solid var(--line);background:var(--surface)}
+.chips button{border:1px solid var(--terra);color:var(--terra-d);background:transparent;border-radius:999px;padding:6px 12px;cursor:pointer;font:500 .85rem Cairo,Inter,sans-serif}
+.chips button:hover{background:var(--terra);color:#fffaf0}
+.compose{display:flex;gap:8px;padding:12px 16px;border-top:1px solid var(--line);background:var(--surface)}
+.compose textarea{flex:1;resize:none;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--bg);color:var(--ink);font:1rem Cairo,Inter,sans-serif;max-height:110px}
+.compose button{border:0;background:var(--terra);color:#fffaf0;border-radius:12px;padding:0 20px;font:600 1rem Cairo,Inter,sans-serif;cursor:pointer}
+.compose button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+footer{text-align:center;color:var(--muted);font-size:.82rem;padding:26px 16px 40px}
+@media(max-width:560px){.brand b{font-size:1rem}.m{max-width:94%}.logo{width:38px;height:38px}}
+</style>
+</head>
+<body>
+<div class="band"></div>
+<header>
+  <div class="brand">
+    <svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="8" width="48" height="48" fill="#1f4d3a"/><rect x="8" y="8" width="48" height="48" fill="#b5502d" transform="rotate(45 32 32)"/><circle cx="32" cy="32" r="13" fill="#f5ecdc"/><path d="M32 22l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#c8963e"/></svg>
+    <div><b>DE MAIN EN MAIN</b><span>من يد ليد</span></div>
+  </div>
+  <div class="tools" role="group" aria-label="Langue / اللغة">
+    <button data-lang="fr" aria-pressed="true">FR</button>
+    <button data-lang="ar" aria-pressed="false">العربية</button>
+    <button data-lang="dr" aria-pressed="false">الدارجة</button>
+    <button id="theme" aria-label="Theme">◐</button>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <h1>DE MAIN EN MAIN</h1>
+    <div class="ar">من يد ليد</div>
+    <span class="loc">📍 Tétouan · تطوان · المغرب</span>
+    <p id="intro"></p>
+  </section>
+
+  <div class="notice" id="notice"></div>
+  <div class="grid" id="info"></div>
+
+  <h2 id="aboutTitle"></h2>
+  <div class="about" id="about"></div>
+
+  <h2 id="craftsTitle"></h2>
+  <div class="crafts" id="crafts"></div>
+
+  <h2 id="chatTitle"></h2>
+  <section class="chat" aria-label="Chat">
+    <div class="chat-head"><span class="dot"></span><b id="botName"></b><button id="reset" class="reset"></button></div>
+    <div class="msgs" id="msgs" aria-live="polite"></div>
+    <div class="chips" id="chips"></div>
+    <div class="compose">
+      <textarea id="input" rows="1" maxlength="600"></textarea>
+      <button id="send"></button>
+    </div>
+  </section>
+</main>
+<footer id="foot"></footer>
+
+<script>
+const L = {
+ fr:{aboutT:"Le festival en un coup d’œil",about:[["Transmettre","Une rencontre entre maîtres artisans, apprentis et visiteurs autour du geste et du savoir-faire."],["Découvrir","Zellige, poterie, bois, cuir, tissage, broderie, cuivre : des métiers vivants du Maroc."],["Pratiquer","Des idées d’ateliers et de démonstrations, présentées comme concepts : le programme n’est pas annoncé."],["Tétouan","Une ville blanche au riche héritage andalou et artisanal, cadre imaginaire de ce festival."]],reset:"↺ Nouvelle conversation",dir:"ltr",name:"FR",
+  intro:"Un festival imaginaire dédié aux savoir-faire artisanaux marocains, où chaque geste se transmet de main en main. Posez vos questions à notre guide virtuel.",
+  notice:"ℹ️ Projet éducatif et fictif : ce festival n’est pas un événement réel. Les informations pratiques n’ont pas encore été annoncées.",
+  info:[["Dates","Non annoncées"],["Billetterie","Prix non annoncés"],["Horaires","Non annoncés"],["Inscription","Non annoncée"]],
+  infoSub:"Pas encore disponible",
+  craftsT:"Artisanats à découvrir",chatT:"Discutez avec le guide",bot:"Dar Sanaa · Guide du festival",
+  welcome:"Bienvenue au festival DE MAIN EN MAIN – من يد ليد, à Tétouan ! 🌿\nJe suis Dar Sanaa, votre guide virtuel. Je vous parle en français, en arabe ou en darija. Posez-moi vos questions sur le festival, les artisanats, les ateliers ou la préparation de votre visite.\nPrécision : les dates, tarifs, horaires et modalités d’inscription ne sont pas encore annoncés.",
+  ph:"Écrivez votre question…",send:"Envoyer",think:"Le guide écrit…",
+  chips:["Qu’est-ce que le festival DE MAIN EN MAIN ?","Quels artisanats seront à l’honneur ?","Comment fonctionne le zellige ?","Quand a lieu le festival ?","Quels ateliers pour les enfants ?","Quel est le prix du billet ?"],
+  craftList:["Zellige","Poterie","Bois sculpté","Cuir & babouches","Tissage","Broderie","Cuivre & laiton","Tadelakt"],
+  craftQ:c=>"Parle-moi de cet artisanat marocain : "+c,
+  off:"Désolé, le guide est momentanément indisponible. Réessayez dans un instant.",quota:"Le guide reçoit beaucoup de questions. Patientez une minute puis réessayez.",
+  foot:"Projet éducatif fictif · Aucune date, aucun prix ni aucune inscription n’a été annoncé."},
+ ar:{aboutT:"المهرجان في لمحة",about:[["التوارث","لقاء بين المعلمين الحرفيين والمتدربين والزوار حول الحركة والمهارة."],["الاكتشاف","الزليج، الفخار، الخشب، الجلد، النسيج، التطريز، النحاس: حِرف حية من المغرب."],["الممارسة","أفكار لورشات وعروض مباشرة كتصورات فقط، فالبرنامج لم يُعلن بعد."],["تطوان","مدينة بيضاء ذات إرث أندلسي وحِرفي غني، وهي الإطار الخيالي لهذا المهرجان."]],reset:"↺ محادثة جديدة",dir:"rtl",name:"AR",
+  intro:"مهرجان خيالي مخصص للحِرف التقليدية المغربية، حيث تنتقل المهارة من يد إلى يد. اطرحوا أسئلتكم على مرشدنا الافتراضي.",
+  notice:"ℹ️ مشروع تعليمي خيالي: هذا المهرجان ليس حدثًا حقيقيًا، والمعلومات العملية لم يتم الإعلان عنها بعد.",
+  info:[["التواريخ","لم يُعلن عنها"],["التذاكر","الأسعار لم تُعلن"],["المواعيد","لم تُعلن"],["التسجيل","لم يُعلن عنه"]],
+  infoSub:"غير متوفر بعد",
+  craftsT:"حِرف للاكتشاف",chatT:"تحدّثوا مع المرشد",bot:"دار الصنعة · مرشد المهرجان",
+  welcome:"مرحبًا بكم في مهرجان «من يد ليد – DE MAIN EN MAIN» بتطوان! 🌿\nأنا «دار الصنعة»، مرشدكم الافتراضي. أتحدث بالعربية والفرنسية والدارجة المغربية. اسألوني عن المهرجان، الحِرف، الورشات أو تحضير زيارتكم.\nتنبيه: التواريخ والأسعار والمواعيد وطرق التسجيل لم يتم الإعلان عنها بعد.",
+  ph:"اكتبوا سؤالكم هنا…",send:"إرسال",think:"المرشد يكتب…",
+  chips:["ما هو مهرجان من يد ليد؟","ما هي الحِرف المشاركة؟","كيف يُصنع الزليج؟","متى يقام المهرجان؟","ما الورشات المخصصة للأطفال؟","كم ثمن التذكرة؟"],
+  craftList:["الزليج","الفخار","الخشب المنقوش","الجلد والبلغة","النسيج","التطريز","النحاس","التادلاكت"],
+  craftQ:c=>"حدثني عن هذه الحرفة المغربية: "+c,
+  off:"عذرًا، المرشد غير متاح مؤقتًا. أعيدوا المحاولة بعد لحظات.",quota:"المرشد يتلقى أسئلة كثيرة. انتظروا دقيقة ثم أعيدوا المحاولة.",
+  foot:"مشروع تعليمي خيالي · لم يتم الإعلان عن أي تاريخ أو ثمن أو تسجيل."},
+ dr:{aboutT:"المهرجان فشي نظرة",about:[["التوارث","لقا بين المعلمين، المتعلمين والزوار على الحرفة والصنعة."],["الاكتشاف","الزليج، الفخار، الخشب، الجلد، النسيج، الطرز، النحاس: صنايع عايشة فالمغرب."],["الممارسة","أفكار ديال ورشات وعروض، غير كتصور: البرنامج باقي ما تعلن."],["تطوان","مدينة بيضاء فيها تراث أندلسي وصنايعي غني، وهي الإطار الخيالي ديال هاد المهرجان."]],reset:"↺ محادثة جديدة",dir:"rtl",name:"دارجة",
+  intro:"مهرجان خيالي للصنايعية المغربية التقليدية، فين الحرفة كتمشي من يد ليد. سولو المرشد ديالنا اللي بغيتو.",
+  notice:"ℹ️ هادا مشروع تعليمي خيالي: المهرجان ماشي حقيقي، والمعلومات العملية باقي ما تعلنات.",
+  info:[["التواريخ","باقي ما تعلنو"],["التذاكر","الثمن باقي ما تعلن"],["الوقت","باقي ما تعلن"],["التسجيل","باقي ما تعلن"]],
+  infoSub:"باقي ما كاينش",
+  craftsT:"صنايع ديال المغرب",chatT:"هضرو مع المرشد",bot:"دار الصنعة · مرشد المهرجان",
+  welcome:"مرحبا بيكم فمهرجان «من يد ليد – DE MAIN EN MAIN» فتطوان! 🌿\nأنا «دار الصنعة»، المرشد الافتراضي ديالكم. كنهضر بالدارجة، العربية والفرنسية. سولوني على المهرجان، الصنايع، الورشات ولا كيفاش تحضرو الزيارة.\nمعلومة مهمة: التواريخ، الأثمنة، الوقت والتسجيل باقي ما تعلنو.",
+  ph:"كتبو السؤال ديالكم…",send:"صيفط",think:"المرشد كيكتب…",
+  chips:["شنو هو مهرجان من يد ليد؟","أشنو من صنايع غادي تكون؟","كيفاش كيتصاوب الزليج؟","فوقاش غادي يكون المهرجان؟","واش كاين ورشات للدراري؟","شحال ثمن التيكي؟"],
+  craftList:["الزليج","الفخار","الخشب","الجلد والبلغة","النسيج","الطرز","النحاس","التادلاكت"],
+  craftQ:c=>"هضر معايا على هاد الصنعة المغربية: "+c,
+  off:"سمحو لينا، المرشد ما خدامش دابا. عاودو من بعد شوية.",quota:"المرشد عندو بزاف ديال الأسئلة. صبرو شوية وعاودو.",
+  foot:"مشروع تعليمي خيالي · ما تعلن حتى تاريخ ولا ثمن ولا تسجيل."}
+};
+let lang="fr", history=[], busy=false;
+const $=id=>document.getElementById(id);
+const esc=s=>s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function md(t){return esc(t).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/^[-•*] /gm,"• ");}
+
+function addMsg(role,text,cls){const d=document.createElement("div");d.className="m "+role+(cls?" "+cls:"");
+  if(role==="bot")d.innerHTML=md(text);else d.textContent=text;$("msgs").appendChild(d);$("msgs").scrollTop=1e9;return d;}
+
+function render(){
+  const t=L[lang];
+  document.documentElement.lang=lang==="fr"?"fr":"ar";document.documentElement.dir=t.dir;
+  document.querySelectorAll("[data-lang]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===lang));
+  $("intro").textContent=t.intro;$("notice").textContent=t.notice;
+  $("info").innerHTML=t.info.map(i=>`<div class="card"><h3>${esc(i[0])}</h3><p>${esc(i[1])}<br><small>${esc(t.infoSub)}</small></p></div>`).join("");
+  $("aboutTitle").textContent=t.aboutT;$("about").innerHTML=t.about.map(i=>`<div class="card"><h3>${esc(i[0])}</h3><p>${esc(i[1])}</p></div>`).join("");$("craftsTitle").textContent=t.craftsT;$("chatTitle").textContent=t.chatT;$("botName").textContent=t.bot;
+  $("crafts").innerHTML="";t.craftList.forEach(c=>{const b=document.createElement("button");b.textContent=c;b.onclick=()=>ask(t.craftQ(c));$("crafts").appendChild(b);});
+  $("chips").innerHTML="";t.chips.forEach(c=>{const b=document.createElement("button");b.textContent=c;b.onclick=()=>ask(c);$("chips").appendChild(b);});
+  $("reset").textContent=t.reset;$("input").placeholder=t.ph;$("send").textContent=t.send;$("foot").textContent=t.foot;
+  if(!history.length){$("msgs").innerHTML="";addMsg("bot",t.welcome);}
+}
+
+async function ask(q){
+  q=(q||"").trim();if(!q||busy)return;
+  addMsg("user",q);$("input").value="";history.push({role:"user",content:q});
+  busy=true;$("send").disabled=true;
+  const bubble=addMsg("bot",L[lang].think);
+  try{
+    const r=await fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({messages:history.slice(-12),lang})});
+    const j=await r.json().catch(()=>({}));
+    if(!r.ok||!j.reply){const e=new Error(j.error||"error");e.quota=(r.status===429);throw e;}
+    bubble.innerHTML=md(j.reply);history.push({role:"assistant",content:j.reply});
+  }catch(e){
+    bubble.textContent=e.quota?L[lang].quota:L[lang].off;bubble.classList.add("err");history.pop();
+  }
+  busy=false;$("send").disabled=false;$("msgs").scrollTop=1e9;
+}
+function resetChat(){history=[];$("msgs").innerHTML="";addMsg("bot",L[lang].welcome);}
+
+document.querySelectorAll("[data-lang]").forEach(b=>b.onclick=()=>{lang=b.dataset.lang;render();});
+$("send").onclick=()=>ask($("input").value);
+$("input").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();ask($("input").value);}});
+$("reset").onclick=resetChat;
+$("theme").onclick=()=>{const d=document.documentElement,cur=d.dataset.theme||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light");d.dataset.theme=cur==="dark"?"light":"dark";};
+render();
+</script>
+</body>
+</html>
